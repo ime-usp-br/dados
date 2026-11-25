@@ -1,0 +1,16 @@
+# =============================================================================
+# Overlay OPCIONAL de desenvolvimento local.
+# =============================================================================
+# NÃO faz parte do contrato de deploy e NÃO é usado pelo Portainer.
+# Publica a porta web apenas em loopback para acesso local. O banco continua
+# externo (DB_HOST por domínio). Não há bind mount de código: alterações no
+# código exigem rebuild (`make up-local`).
+#
+# Uso:
+#   make up-local
+# =============================================================================
+
+services:
+  web:
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"

@@ -6,6 +6,7 @@ use App\Http\Controllers\LogsController;
 use App\Http\Controllers\APIAcessoController;
 use App\Http\Controllers\NotaController;
 use App\Http\Controllers\DocenteController;
+use App\Http\Controllers\HealthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,6 +18,8 @@ use App\Http\Controllers\DocenteController;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+
+Route::get('/health', [HealthController::class, 'index'])->name('health');
 
 Route::get('/', function () {
     return view('main');

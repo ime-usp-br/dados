@@ -1,51 +1,52 @@
-# Ignorar arquivos e diretórios do Git
+# Git e metadados
 .git
 .gitignore
 .gitattributes
+.github
+.kilo
+.kilocode
+.opencode
 
-# Ignorar dependências instaladas localmente
-vendor
+# Dependências instaladas no host (o build usa os estágios vendor/assets)
 node_modules
+vendor
 
-# Ignorar arquivos de ambiente
+# Ambiente e segredos (nunca entram na imagem)
 .env
-.env.testing
-.env.backup
-.env.local
+.env.*
+auth.json
 
-# Ignorar caches e logs do Laravel
-bootstrap/cache/*
-storage/framework/cache/*
-storage/framework/sessions/*
-storage/framework/views/*
-storage/logs/*
-storage/debugbar
-
-# Ignorar assets compilados (serão gerados dentro do container)
+# Build/artefatos gerados no host
 public/build
 public/hot
+public/storage
+bootstrap/cache/*
+storage/*
+!storage/app/public/.gitignore
+.phpunit.result.cache
+.phpunit.cache
+tmp
+backups
+*.log
+*.sql
+*.sql.gz
+*.sha256
 
-# Ignorar arquivos Docker
+# Arquivos de deploy/orquestração (não precisam estar na imagem)
 docker-compose*.yml
-Dockerfile*
-.docker
+Dockerfile
+.dockerignore
+Makefile
+docs
+README.md
+LICENSE
+.editorconfig
 
-# Ignorar arquivos do editor
+# Editores/SO
 .idea
 .vscode
 *.swp
 *.swo
 *~
-
-# Ignorar arquivos de sistema operacional
 .DS_Store
 Thumbs.db
-
-# Ignorar documentação e scripts auxiliares
-README.md
-
-# Ignorar arquivos de teste e CI
-.phpunit.result.cache
-phpunit.xml
-.styleci.yml
-.editorconfig

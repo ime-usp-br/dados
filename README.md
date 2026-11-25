@@ -1,4 +1,7 @@
 # Documentação da API de Acesso de Crachás do IME-USP
+
+> Deploy (dev, homologação e produção): consulte [`docs/deploy/README.md`](docs/deploy/README.md).
+
 ## Introdução
 Esta API foi desenvolvida em Laravel para fornecer informações de crachás de acesso às portas do prédio da Computação no Instituto de Matemática e Estatística da Universidade de São Paulo (IME-USP). A API foi testada utilizando a biblioteca `GuzzleHttp`.
 

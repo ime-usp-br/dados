@@ -1,0 +1,132 @@
+# =============================================================================
+# Dados - stack ISOLADA de testes
+# =============================================================================
+# - Projeto Compose separado (o Makefile usa `-p dados-test`).
+# - Banco efêmero próprio, sem volume, e rede interna do compose.
+# - Sem rede `web`, sem portas publicadas, sem tocar no banco central.
+# - É a única exceção ao princípio de banco externo: existe só para testes.
+#
+# Uso:
+#   make test
+#   docker compose -p dados-test -f docker-compose.test.yml run --rm --build app
+# =============================================================================
+
+x-test-environment: &test-environment
+  APP_ENV: testing
+  LARAVEL_ENV: testing
+  APP_DEBUG: "true"
+  APP_KEY: "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  APP_NAME: Dados
+  APP_URL: http://localhost:8080
+  TZ: America/Sao_Paulo
+  FORCE_HTTPS: "false"
+  WEB_PORT: "8080"
+
+  CONTAINER_ROLE: app
+  RUN_MIGRATIONS: "true"
+  RUN_SEEDERS: "false"
+  WARM_CACHE: "false"
+
+  DB_CONNECTION: mysql
+  DB_HOST: mysql-test
+  DB_PORT: "3306"
+  DB_DATABASE: dados_test
+  DB_USERNAME: dados_test
+  DB_PASSWORD: dados_test
+  DATABASE_URL: ""
+  DB_WAIT_TIMEOUT: "60"
+  DB_WAIT_INTERVAL: "2"
+  # Exceção explícita: host é um serviço Compose desta stack descartável.
+  DB_ALLOW_LOCAL_HOST: "true"
+
+  PROJECT_NAME: dados-test
+  BACKUP_DIR: /var/www/backups
+  BACKUP_RETENTION_DAYS: "1"
+
+  LOG_CHANNEL: stderr
+  LOG_DEPRECATIONS_CHANNEL: "null"
+  LOG_LEVEL: debug
+
+  BROADCAST_DRIVER: log
+  CACHE_DRIVER: array
+  FILESYSTEM_DISK: local
+  QUEUE_CONNECTION: sync
+  SESSION_DRIVER: array
+  SESSION_LIFETIME: "120"
+  REDIS_URL: ""
+  REDIS_HOST: ""
+  REDIS_PASSWORD: "null"
+  REDIS_PORT: "6379"
+  MEMCACHED_HOST: 127.0.0.1
+
+  MAIL_MAILER: array
+  MAIL_HOST: localhost
+  MAIL_PORT: "1025"
+  MAIL_USERNAME: "null"
+  MAIL_PASSWORD: "null"
+  MAIL_ENCRYPTION: "null"
+  MAIL_FROM_ADDRESS: noreply@example.test
+  MAIL_FROM_NAME: Dados Test
+
+  UNIDADE: IME
+  SENHAUNICA_KEY: ""
+  SENHAUNICA_SECRET: ""
+  SENHAUNICA_CALLBACK_ID: ""
+  SENHAUNICA_DEV: "false"
+  SENHAUNICA_ADMINS: ""
+  SENHAUNICA_USERS: ""
+
+  REPLICADO_HOST: ""
+  REPLICADO_PORT: "1433"
+  REPLICADO_DATABASE: replicado
+  REPLICADO_USERNAME: ""
+  REPLICADO_PASSWORD: ""
+  REPLICADO_CODUNDCLG: "45"
+  REPLICADO_SYBASE: "true"
+  REPLICADO_PATHLOG: /var/www/storage/logs/replicado.log
+  REPLICADO_USAR_CACHE: "false"
+  REPLICADO_DEBUG: "false"
+  REPLICADO_DEBUG_LEVEL: "0"
+
+  USP_THEME_SKIN: ""
+  EXTERNAL_REPORT_URL: ""
+  EXTERNAL_REPORT_TOKEN: ""
+  API_ACESSO_TOKEN: ""
+
+services:
+  app:
+    image: dados:test
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    entrypoint: ["/var/www/scripts/wait-for-db.sh"]
+    command: ["sh", "-c", "php artisan migrate --force && php artisan test"]
+    working_dir: /var/www
+    environment: *test-environment
+    depends_on:
+      mysql-test:
+        condition: service_healthy
+    networks:
+      - default
+    stop_grace_period: 30s
+
+  mysql-test:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root_test
+      MYSQL_DATABASE: dados_test
+      MYSQL_USER: dados_test
+      MYSQL_PASSWORD: dados_test
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    networks:
+      - default
+
+networks:
+  default:
+    driver: bridge

@@ -3,19 +3,31 @@
 /public/build
 /public/hot
 /public/storage
+/public/vendor
 /storage/*.key
 /vendor
+/tmp
+
+# Ambiente e segredos (nunca versionar)
 .env
-.env.backup
-.env.production
+.env.*
+!.env.example
+auth.json
+
+# Backups locais (nunca versionar)
+/backups
+/.deploy-backup
+*.sql
+*.sql.gz
+*.sha256
+
+# Ferramentas/IDE/SO
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml
-auth.json
 npm-debug.log
 yarn-error.log
 /.fleet
 /.idea
 /.vscode
-public/vendor
-/tmp
+.DS_Store

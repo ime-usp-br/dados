@@ -29,7 +29,7 @@ return [
     |
     */
 
-    'env' => env('APP_ENV', 'production'),
+    'env' => env('LARAVEL_ENV', env('APP_ENV', 'production')),
 
     /*
     |--------------------------------------------------------------------------
