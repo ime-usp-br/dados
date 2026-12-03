@@ -201,3 +201,26 @@ $body = (string) $response->getBody();
 - 1666 - Matemática Aplicada
 - 1667 - Matemática
 
+
+
+
+
+## Sincronização
+
+* **Comando:** `app/Console/Commands/SyncReplicadoData.php` (assinatura `app:sync-replicado-data`)
+* **Agendamento mensal:** `app/Console/Kernel.php:15` (dia 28 às 14:30)
+* **Agendador no Docker:** o container `scheduler` em `docker-compose.yml:74` executa `php artisan schedule:work` (`docker/scheduler-entrypoint.sh`)
+
+### Como acionar manualmente
+
+```bash
+docker exec -it dados-app php artisan app:sync-replicado-data               # todos os semestres
+docker exec -it dados-app php artisan app:sync-replicado-data 20241         # só 2024/1
+docker exec -it dados-app php artisan app:sync-replicado-data 20241 20242   # intervalo
+```
+
+Caso o ambiente esteja fora do Docker, execute diretamente `php artisan app:sync-replicado-data`.
+
+### Dependências e execução por seeder
+
+O comando também é invocado pelo seeder em `database/seeders/DatabaseSeeder.php:17`. Os comandos dependentes `app:update-num-inscritos` e `app:update-num-matriculados` exigem que `app:sync-replicado-data` seja executado previamente.

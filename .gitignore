@@ -4,6 +4,7 @@
 /public/hot
 /public/storage
 /storage/*.key
+storage/*
 /vendor
 .env
 .env.backup
@@ -19,3 +20,5 @@ yarn-error.log
 /.vscode
 public/vendor
 /tmp
+docker-compose.local.yml
+/bootstrap/cache/*.php
