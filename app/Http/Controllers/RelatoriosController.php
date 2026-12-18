@@ -188,7 +188,7 @@ class RelatoriosController extends Controller
 
             ksort($dados);
 
-            $dias = ["seg"=>1,"ter"=>2,"qua"=>3,"qui"=>4,"sex"=>5,"sab"=>6];
+            $dias = ["seg"=>1,"ter"=>2,"qua"=>3,"qui"=>4,"sex"=>5,"sab"=>6,"dom"=>7];
             foreach($dados as $key=>$values){
                 foreach($dados[$key]["disciplinas"] as $key2=>$values2){
                     if($dados[$key]["disciplinas"][$key2]["nivel"] == "Graduação"){
